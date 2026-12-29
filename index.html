@@ -103,7 +103,8 @@
       font: 400 var(--text-md)/var(--lh-body) var(--font-sans);
       display: flex;
       flex-direction: column;
-      height: 100vh;
+      height: 100vh;  /* 旧浏览器回退 */
+      height: 100dvh; /* 移动端跟随地址栏动态视口，否则底部内容被裁 */
       overflow: hidden;
     }
 
