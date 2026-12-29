@@ -18,7 +18,7 @@
 
 ### 方案 A：手机 ↔ 手机（移动互传）
 
-1. 两台设备均访问：[https://topcss.github.io/AirScan-QR/](https://topcss.github.io/AirScan-QR/)
+1. 两台设备均访问：[https://saitai520.github.io/AirScan-QR/](https://saitai520.github.io/AirScan-QR/)
 2. **发送方**：粘贴文本，或点击“选文件” -> 调整帧率（5–20 FPS）与模式（默认 `B`，追求速度选 `4C`）-> 开始发送。
 3. **接收方**：点击“开始扫描” -> 对准发送方屏幕 -> 进度到 100% 后自动触发下载。
 
@@ -95,10 +95,10 @@
 
 | 版本 | 入口 | 技术路线 |
 | :--- | :--- | :--- |
-| **v1.1（当前）** | [index.html](https://topcss.github.io/AirScan-QR/index.html) | libcimbar 彩色图标矩阵码 + 喷泉码，WASM 本地编解码，实测约 70 KB/s |
+| **v1.1（当前）** | [index.html](https://saitai520.github.io/AirScan-QR/index.html) | libcimbar 彩色图标矩阵码 + 喷泉码，WASM 本地编解码，实测约 70 KB/s |
 | v1.0 | `index.html`（旧版，tag `v1.0`） | 动态二维码序列流，单码循环播放，支持摄像头扫码与 PC 跨应用扫码 |
-| — | [legacy/airscan-fountain.html](https://topcss.github.io/AirScan-QR/legacy/airscan-fountain.html) | 喷泉码四码同传，解决丢帧重传问题，效率显著提升 |
-| — | [legacy/index-embedded.html](https://topcss.github.io/AirScan-QR/legacy/index-embedded.html) | 旧版嵌入式单文件（内联二维码库），U 盘随身携带 |
+| — | [legacy/airscan-fountain.html](https://saitai520.github.io/AirScan-QR/legacy/airscan-fountain.html) | 喷泉码四码同传，解决丢帧重传问题，效率显著提升 |
+| — | [legacy/index-embedded.html](https://saitai520.github.io/AirScan-QR/legacy/index-embedded.html) | 旧版嵌入式单文件（内联二维码库），U 盘随身携带 |
 
 > `v1.1` 是切换为 cimbar 彩色条码引擎后的第一个版本；`v1.0` 及更早的标签保留为旧二维码引擎的归档。
 
