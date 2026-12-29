@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- AirScan-QR icon：深色舞台 + 图标矩阵 + 扫描线 -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#0e1428"/>
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="4"/>
+
+  <!-- 图标矩阵 4x4：光链路条码的抽象 -->
+  <g>
+    <rect x="123" y="123" width="56" height="56" rx="14" fill="#f2f4fb"/>
+    <rect x="193" y="123" width="56" height="56" rx="14" fill="#a9b6d0"/>
+    <rect x="263" y="123" width="56" height="56" rx="14" fill="#f2f4fb"/>
+    <rect x="333" y="123" width="56" height="56" rx="14" fill="#5d6f96"/>
+
+    <rect x="123" y="193" width="56" height="56" rx="14" fill="#5d6f96"/>
+    <rect x="193" y="193" width="56" height="56" rx="14" fill="#f2f4fb"/>
+    <rect x="263" y="193" width="56" height="56" rx="14" fill="#a9b6d0"/>
+    <rect x="333" y="193" width="56" height="56" rx="14" fill="#f2f4fb"/>
+
+    <rect x="123" y="263" width="56" height="56" rx="14" fill="#a9b6d0"/>
+    <rect x="193" y="263" width="56" height="56" rx="14" fill="#5d6f96"/>
+    <rect x="263" y="263" width="56" height="56" rx="14" fill="#f2f4fb"/>
+    <rect x="333" y="263" width="56" height="56" rx="14" fill="#a9b6d0"/>
+
+    <rect x="123" y="333" width="56" height="56" rx="14" fill="#f2f4fb"/>
+    <rect x="193" y="333" width="56" height="56" rx="14" fill="#a9b6d0"/>
+    <rect x="263" y="333" width="56" height="56" rx="14" fill="#5d6f96"/>
+    <rect x="333" y="333" width="56" height="56" rx="14" fill="#f2f4fb"/>
+  </g>
+
+  <!-- 扫描线：唯一强调色 -->
+  <rect x="88" y="242" width="336" height="28" rx="14" fill="#9fe6ff" opacity="0.18"/>
+  <rect x="88" y="249" width="336" height="14" rx="7" fill="#9fe6ff"/>
+</svg>

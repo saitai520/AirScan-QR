@@ -32,7 +32,7 @@ import (
 
 // 页面与编解码器：构建时嵌入，运行时不再依赖磁盘上的文件
 //
-//go:embed index.html cimbar_js.js cimbar_js.wasm
+//go:embed index.html cimbar_js.js cimbar_js.wasm icon.svg
 var assets embed.FS
 
 // 与 AirScan-QR.pyw 同一套自签证书（有效期到 2036 年；仅用于本机/局域网自测）
