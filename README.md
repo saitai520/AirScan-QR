@@ -38,7 +38,7 @@
 
 | 发送端界面 (Sender) | 接收端界面 (Receiver) |
 | :---: | :---: |
-| ![发送端](send.png) | ![接收端](receive.png) |
+| ![发送端](docs/send.png) | ![接收端](docs/receive.png) |
 | **功能**：文本/文件输入、帧率与码型调节、实时广播状态 | **功能**：摄像头/屏幕解码、喷泉码重组、自动下载与文本预览 |
 
 
@@ -90,7 +90,7 @@
 2. **在线访问**：直接使用 GitHub Pages 上部署好的页面。
 3. **内网分发**：把 `index.html`、`cimbar_js.js`、`cimbar_js.wasm` 三个文件放在同一目录，交给任意静态服务器托管（需正确返回 `application/wasm` MIME）。
 
-> `index-embedded.html` 为 v1.0 之前的单码二维码单文件版，免外部依赖，可作为兼容备份。
+> v1.0 及更早的入口（`index-embedded.html`、`airscan-fountain.html`、`https_server.py`）已归档到 [legacy/](legacy/) 目录，可作为兼容备份，不再维护。
 
 ## 🏷️ 版本介绍
 
@@ -98,8 +98,8 @@
 | :--- | :--- | :--- |
 | **v1.1（当前）** | [index.html](https://topcss.github.io/AirScan-QR/index.html) | libcimbar 彩色图标矩阵码 + 喷泉码，WASM 本地编解码，实测约 70 KB/s |
 | v1.0 | `index.html`（旧版，tag `v1.0`） | 动态二维码序列流，单码循环播放，支持摄像头扫码与 PC 跨应用扫码 |
-| — | [airscan-fountain.html](https://topcss.github.io/AirScan-QR/airscan-fountain.html) | 喷泉码四码同传，解决丢帧重传问题，效率显著提升 |
-| — | `index-embedded.html` | 旧版嵌入式单文件（内联二维码库），U 盘随身携带 |
+| — | [legacy/airscan-fountain.html](https://topcss.github.io/AirScan-QR/legacy/airscan-fountain.html) | 喷泉码四码同传，解决丢帧重传问题，效率显著提升 |
+| — | [legacy/index-embedded.html](https://topcss.github.io/AirScan-QR/legacy/index-embedded.html) | 旧版嵌入式单文件（内联二维码库），U 盘随身携带 |
 
 > `v1.1` 是切换为 cimbar 彩色条码引擎后的第一个版本；`v1.0` 及更早的标签保留为旧二维码引擎的归档。
 
@@ -119,5 +119,5 @@ MIT License © [Jack/topcss]
 
 ## 鸣谢散修
 
-- [x] airscan-fountain.html 实现了喷泉码，四码同传，效率极高，但是简单的文本会导致卡死，哪位朋友有空可以看看。 **感谢 [@YILS-LIN](https://github.com/YILS-LIN) 解决**
+- [x] `legacy/airscan-fountain.html` 实现了喷泉码，四码同传，效率极高，但是简单的文本会导致卡死，哪位朋友有空可以看看。 **感谢 [@YILS-LIN](https://github.com/YILS-LIN) 解决**
 - [x] v1.1 的彩色图标矩阵码编解码引擎来自 **[@sz3](https://github.com/sz3)** 的 [libcimbar](https://github.com/sz3/libcimbar)，站在巨人的肩膀上。
