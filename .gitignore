@@ -1,2 +1,5 @@
 lib.html
 *.exe
+AirScan-QR-linux-*
+AirScan-QR-macos-*
+.ds-receipts/
