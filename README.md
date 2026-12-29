@@ -86,6 +86,7 @@
 新版依赖 WASM 编解码器，**必须通过 HTTP(S) 访问**（`file://` 直接双击打开无法加载 `.wasm`；换协议或文件后请强刷一次缓存）：
 
 1. **一键本地服务（推荐）**：双击 `AirScan-QR.pyw`，选端口后点“启动”，自动打开 `https://127.0.0.1:<端口>/`。手机当接收端须用 HTTPS（内置自签证书，浏览器提示“不安全”时点“继续前往”）。
+   内网机器没装 Python？用 **Go 单文件版**：把 `AirScan-QR-windows-amd64.exe` 放到页面文件目录双击即可（免安装，默认 HTTPS 8080，`-port` / `-proto` 可调；行为与 pyw 一致）。源码见 [AirScan-QR.go](AirScan-QR.go)，自行编译：`go build AirScan-QR.go`。
 2. **在线访问**：直接使用 GitHub Pages 上部署好的页面。
 3. **内网分发**：把 `index.html`、`cimbar_js.js`、`cimbar_js.wasm` 三个文件放在同一目录，交给任意静态服务器托管（需正确返回 `application/wasm` MIME）。
 
