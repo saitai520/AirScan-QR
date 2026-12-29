@@ -1,6 +1,9 @@
 // AirScan-QR · 本地服务器（Go 版，单文件免安装）
 //
-// 编译：go build -o AirScan-QR.exe AirScan-QR.go
+// 页面与 wasm 编解码器通过 go:embed 打进二进制，分发只需要一个 exe：
+//
+//	go build -o AirScan-QR-windows-amd64.exe .
+//
 // 双击运行后自动打开浏览器；Ctrl+C 退出。
 //
 // 与 AirScan-QR.pyw 行为对齐：
@@ -13,18 +16,24 @@ package main
 
 import (
 	"crypto/tls"
+	"embed"
 	"flag"
 	"fmt"
+	"io/fs"
 	"log"
 	"net"
 	"net/http"
-	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
 )
+
+// 页面与编解码器：构建时嵌入，运行时不再依赖磁盘上的文件
+//
+//go:embed index.html cimbar_js.js cimbar_js.wasm
+var assets embed.FS
 
 // 与 AirScan-QR.pyw 同一套自签证书（有效期到 2036 年；仅用于本机/局域网自测）
 const certPEM = `-----BEGIN CERTIFICATE-----
@@ -103,14 +112,14 @@ func (w *statusWriter) WriteHeader(code int) {
 	w.ResponseWriter.WriteHeader(code)
 }
 
-func handler(root string) http.Handler {
-	fs := http.FileServer(http.Dir(root))
+func handler(root fs.FS) http.Handler {
+	files := http.FileServerFS(root)
 	return logging(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		if ct, ok := mimeOverride[strings.ToLower(filepath.Ext(r.URL.Path))]; ok {
 			w.Header().Set("Content-Type", ct)
 		}
-		fs.ServeHTTP(w, r)
+		files.ServeHTTP(w, r)
 	}))
 }
 
@@ -139,19 +148,9 @@ func openBrowser(url string) {
 	}
 }
 
-// 服务根目录：优先 exe 所在目录；go run 时 exe 在临时构建目录，没有页面文件，回退到工作目录
-func serveRoot() string {
-	if exe, err := os.Executable(); err == nil {
-		dir := filepath.Dir(exe)
-		if _, err := os.Stat(filepath.Join(dir, "index.html")); err == nil {
-			return dir
-		}
-	}
-	wd, err := os.Getwd()
-	if err != nil {
-		return "."
-	}
-	return wd
+// 服务根目录：嵌入资源
+func serveRoot() fs.FS {
+	return assets
 }
 
 func mustTLS() *tls.Config {
@@ -180,8 +179,8 @@ func main() {
 	localURL := fmt.Sprintf("%s://127.0.0.1:%d/", scheme, *port)
 	lanURL := fmt.Sprintf("%s://%s:%d/", scheme, lanIP(), *port)
 
-	fmt.Println("AirScan-QR · 本地服务器（Go 版）")
-	fmt.Printf("根目录：%s\n", serveRoot())
+	fmt.Println("AirScan-QR · 本地服务器（Go 版，页面已内嵌）")
+	fmt.Printf("本机：%s\n手机：%s\n", localURL, lanURL)
 	fmt.Printf("本机：%s\n手机：%s\n", localURL, lanURL)
 	if scheme == "https" {
 		fmt.Println("提示：内置自签证书，浏览器提示不安全时点「继续前往」；手机要用摄像头必须 HTTPS。")
