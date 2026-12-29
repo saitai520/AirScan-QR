@@ -98,14 +98,15 @@
     html, body { margin: 0; height: 100%; }
 
     body {
+      position: fixed;   /* 应用壳钉满可视区，免疫移动端 100vh/地址栏视口怪癖 */
+      inset: 0;
       background: var(--canvas);
       color: var(--ink);
       font: 400 var(--text-md)/var(--lh-body) var(--font-sans);
       display: flex;
       flex-direction: column;
-      height: 100vh;  /* 旧浏览器回退 */
-      height: 100dvh; /* 移动端跟随地址栏动态视口，否则底部内容被裁 */
       overflow: hidden;
+      overscroll-behavior: none;   /* 防止顶/底的浏览器手势劫持滑动 */
     }
 
     header, main, footer {
@@ -190,6 +191,8 @@
       min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;   /* 老 iOS 惯性滚动 */
+      overscroll-behavior: contain;
     }
 
     .pane.active { display: flex; }
@@ -1099,7 +1102,7 @@
 
     var MODE_NAME = { 68: 'B', 66: 'Bu', 67: 'Bm', 4: '4C' };
     var SCAN_MODES = [66, 68, 67, 4];   // 自动模式下的轮询顺序（与上游一致）
-    var BUILD_TAG = '2026-12-29 · 精密台面'   // 换版本时改这里，方便确认浏览器加载到了新代码
+    var BUILD_TAG = '2026-12-29 · 移动端修复'   // 换版本时改这里，方便确认浏览器加载到了新代码
 
     var App = (function () {
       var listeners = {};
