@@ -964,6 +964,9 @@
 
         camUnsupported: '这个浏览器不支持摄像头接口',
         camFailed: '摄像头打开失败',
+        camDenied: '摄像头权限被拒绝：iOS 请到 设置 > Safari > 摄像头 选「允许」（或 设置 > 隐私与安全性 > 摄像头）后刷新页面；Android/Chrome 点地址栏锁图标 > 网站设置 > 摄像头 选「允许」后刷新',
+        camNotFound: '找不到摄像头设备',
+        camBusy: '摄像头被其他应用占用，关掉占用它的应用后重试',
         dispUnsupported: '这个浏览器不支持窗口捕获',
         dispPick: '在弹出的选择框里选发送端那个窗口',
         dispFailed: '捕获窗口失败（取消也会到这里）',
@@ -1047,6 +1050,9 @@
 
         camUnsupported: 'Camera API not supported in this browser',
         camFailed: 'Camera failed to start',
+        camDenied: 'Camera permission denied. iOS: Settings > Safari > Camera > Allow (or Settings > Privacy > Camera), then reload. Android/Chrome: tap the lock icon > Site settings > Camera > Allow, then reload',
+        camNotFound: 'No camera device found',
+        camBusy: 'Camera is in use by another app; close it and retry',
         dispUnsupported: 'Window capture not supported in this browser',
         dispPick: 'Pick the sender window in the dialog',
         dispFailed: 'Window capture failed (cancel also lands here)',
@@ -2292,7 +2298,12 @@
           return navigator.mediaDevices.getUserMedia(constraints)
             .then(function (s) { return attachStream(s, 'camera'); })
             .catch(function (err) {
-              recvStatus('<span class="err">' + t('camFailed') + ': ' + err + '</span>');
+              var name = err && err.name;
+              var key = (name === 'NotAllowedError') ? 'camDenied'
+                : (name === 'NotFoundError') ? 'camNotFound'
+                : (name === 'NotReadableError') ? 'camBusy'
+                : 'camFailed';
+              recvStatus('<span class="err">' + t(key) + (key === 'camFailed' ? ': ' + err : '') + '</span>');
               return false;
             });
         },
