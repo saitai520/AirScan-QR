@@ -24,7 +24,7 @@
 
 ### 方案 B：PC → 手机（内网提取）
 
-1. 内网 PC 双击 `AirScan-QR.pyw` 启动本地 HTTPS 服务 -> 用浏览器打开提示的地址。
+1. 内网 PC 双击 `dist/AirScan-QR-windows-amd64.exe`（免安装，单文件）启动本地 HTTPS 服务 -> 用浏览器打开提示的地址。
 2. 发送方选择文件并广播（Windows 需允许防火墙放行该端口）。
 3. 手机扫码接收，实现文件“出网”。
 
@@ -85,8 +85,7 @@
 
 新版依赖 WASM 编解码器，**必须通过 HTTP(S) 访问**（`file://` 直接双击打开无法加载 `.wasm`；换协议或文件后请强刷一次缓存）：
 
-1. **一键本地服务（推荐）**：双击 `AirScan-QR.pyw`，选端口后点“启动”，自动打开 `https://127.0.0.1:<端口>/`。手机当接收端须用 HTTPS（内置自签证书，浏览器提示“不安全”时点“继续前往”）。
-   内网机器没装 Python？用 **Go 单文件版**：`dist/AirScan-QR-windows-amd64.exe` 已把页面与 wasm 编解码器内嵌（go:embed），**拷一个 exe 进内网双击即可，不需要任何其他文件**。默认 HTTPS 8080，`-port` / `-proto` 可调；行为与 pyw 一致。源码见 [main.go](main.go)，自行编译：装有 Go 的机器上跑 `sh build.sh`，一次出 Windows / Linux / macOS 三个二进制（在 `dist/` 目录）。
+1. **一键本地服务（推荐）**：双击 `dist/AirScan-QR-windows-amd64.exe`，自动打开 `https://127.0.0.1:8080/`。页面与 wasm 编解码器已内嵌（go:embed），**拷一个文件进内网即可，不需要任何其他依赖**。默认 HTTPS 8080，`-port` / `-proto` 可调（内置自签证书，浏览器提示“不安全”时点“继续前往”）。源码见 [main.go](main.go)，自行编译：装有 Go 的机器上跑 `sh build.sh`，一次出 Windows / Linux / macOS 三个二进制（在 `dist/` 目录）。
 2. **在线访问**：直接使用 GitHub Pages 上部署好的页面。
 3. **内网分发**：把 `index.html`、`cimbar_js.js`、`cimbar_js.wasm` 三个文件放在同一目录，交给任意静态服务器托管（需正确返回 `application/wasm` MIME）。
 

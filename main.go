@@ -6,7 +6,7 @@
 //
 // 双击运行后自动打开浏览器；Ctrl+C 退出。
 //
-// 与 AirScan-QR.pyw 行为对齐：
+// 行为说明：
 //   - 内置自签证书 HTTPS（浏览器提示"不安全"时点"继续前往"）
 //   - 手机当接收端（用摄像头）必须 HTTPS；只当发送端用 HTTP 也可以
 //   - .wasm 返回 application/wasm；所有响应带 Cache-Control: no-store
@@ -35,7 +35,7 @@ import (
 //go:embed index.html cimbar_js.js cimbar_js.wasm icon.svg
 var assets embed.FS
 
-// 与 AirScan-QR.pyw 同一套自签证书（有效期到 2036 年；仅用于本机/局域网自测）
+// 内置自签证书（有效期到 2036 年；仅用于本机/局域网自测）
 const certPEM = `-----BEGIN CERTIFICATE-----
 MIIDLTCCAhWgAwIBAgIUc3JwAVeKH/trhBFtuTMkiGWQebcwDQYJKoZIhvcNAQEL
 BQAwFTETMBEGA1UEAwwKQWlyU2Nhbi1RUjAeFw0yNjExMTEwODMwNDJaFw0zNjEx
@@ -123,7 +123,7 @@ func handler(root fs.FS) http.Handler {
 	}))
 }
 
-// lanIP 用 UDP 探测出口 IP，探测不到就回退 127.0.0.1（同 pyw 的 lan_ip）
+// lanIP 用 UDP 探测出口 IP，探测不到就回退 127.0.0.1
 func lanIP() string {
 	s, err := net.DialTimeout("udp", "8.8.8.8:80", 2*time.Second)
 	if err != nil {
