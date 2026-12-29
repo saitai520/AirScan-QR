@@ -139,13 +139,19 @@ func openBrowser(url string) {
 	}
 }
 
-// 服务根目录：exe 所在目录（页面文件放在 exe 旁边即可），取不到则用当前目录
+// 服务根目录：优先 exe 所在目录；go run 时 exe 在临时构建目录，没有页面文件，回退到工作目录
 func serveRoot() string {
-	exe, err := os.Executable()
-	if err == nil {
-		return filepath.Dir(exe)
+	if exe, err := os.Executable(); err == nil {
+		dir := filepath.Dir(exe)
+		if _, err := os.Stat(filepath.Join(dir, "index.html")); err == nil {
+			return dir
+		}
 	}
-	return "."
+	wd, err := os.Getwd()
+	if err != nil {
+		return "."
+	}
+	return wd
 }
 
 func mustTLS() *tls.Config {
