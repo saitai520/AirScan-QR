@@ -95,15 +95,15 @@
 
 | 版本 | 入口 | 技术路线 |
 | :--- | :--- | :--- |
-| **v1.1（当前）** | [index.html](https://saitai520.github.io/AirScan-QR/index.html) | libcimbar 彩色图标矩阵码 + 喷泉码，WASM 本地编解码，实测约 70 KB/s |
+| **v1.2.0（当前）** | [index.html](https://saitai520.github.io/AirScan-QR/index.html) | libcimbar 彩色图标矩阵码 + 喷泉码，WASM 本地编解码，实测约 70 KB/s；Go 单文件服务器免安装分发 |
+| v1.1 | `index.html`（tag `v1.1`） | 切换为 cimbar 彩色条码引擎的第一个版本 |
 | v1.0 | `index.html`（旧版，tag `v1.0`） | 动态二维码序列流，单码循环播放，支持摄像头扫码与 PC 跨应用扫码 |
 | — | [legacy/airscan-fountain.html](https://saitai520.github.io/AirScan-QR/legacy/airscan-fountain.html) | 喷泉码四码同传，解决丢帧重传问题，效率显著提升 |
 | — | [legacy/index-embedded.html](https://saitai520.github.io/AirScan-QR/legacy/index-embedded.html) | 旧版嵌入式单文件（内联二维码库），U 盘随身携带 |
 
-> `v1.1` 是切换为 cimbar 彩色条码引擎后的第一个版本；`v1.0` 及更早的标签保留为旧二维码引擎的归档。
-
 ### 更新日志
 
+* **v1.2.0**：新增 **Go 单文件服务器**（`go:embed` 内嵌页面与编解码器，免安装免依赖，内网分发拷一个文件即可），Python 启动器退役；页面全面重制（token 化设计系统、原生 select 换自定义下拉、交互状态全量 WCAG AA）；接收端提速（屏幕捕获限速对齐发送端、解码 worker 按 CPU 核数自适应）；`sh build.sh` 一键出 Windows/Linux/macOS 三平台二进制；推 tag 自动发 Release；新增 favicon 与 `docs/` wiki 文档；项目结构规范化（旧入口归档 `legacy/`）。
 * **v1.1**：编码引擎切换为 [libcimbar](https://github.com/sz3/libcimbar) 彩色图标矩阵码；新增 `B/Bu/Bm/4C` 码型与接收端自动识别、文本直传、中英双语；实测 4 MB ≈ 1 分钟（约 70 KB/s）。
 * **v1.0**：单码动态二维码方案稳定版，支持缺失帧单点重传、超长文件名还原、深色模式。
 
