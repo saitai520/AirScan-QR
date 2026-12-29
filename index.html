@@ -1387,7 +1387,8 @@
        ========================================================== */
     var Receiver = (function () {
       var video = $('cam');
-      var SCAN_WORKERS = 2;
+      // 扫描 worker 随 CPU 核数自适应（每个 worker 要装一份 1.9MB wasm，封顶 4 个）
+      var SCAN_WORKERS = Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 2));
 
       var scanWorkers = [];
       var sinkWorker = null;
@@ -1405,7 +1406,7 @@
       var lastVideoTime = -1;
       var sourceKind = 'camera';     // 'camera' | 'display'（捕获窗口/屏幕）
       var lastFeedAt = 0;
-      var DISPLAY_FPS = 15;          // 屏幕捕获时主动限速，节省解码算力
+      var DISPLAY_FPS = 30;          // 屏幕捕获限速：高于发送端最大帧率(20)防采样混叠，积压由 inflight 背压兜底
 
       // 取景框（预览 canvas + 视口状态）
       var camView = $('camView');
