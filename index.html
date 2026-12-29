@@ -565,6 +565,11 @@
       animation: scanY var(--t-scan) ease-in-out infinite alternate;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      #camWrap:not(.idle) .scan { animation: none; opacity: .3; }
+      .btn, .pick-btn svg, .seg button { transition: none; }
+    }
+
     @keyframes scanY { from { top: 4%; } to { top: 94%; } }
 
     /* 进度统计 */
@@ -774,7 +779,7 @@
       </div>
 
       <div class="card row">
-        <label><span data-i18n="labelFps">帧率</span> <b id="fpsVal">15</b> FPS</label>
+        <label><span data-i18n="labelFps">帧率</span> <b id="fpsVal">15</b></label>
         <input type="range" id="rngFps" min="5" max="20" step="5" value="15">
         <span class="modewrap"><span data-i18n="labelMode">模式</span>
           <span class="pick" id="pickSendMode" data-label-i18n="labelMode"></span>
@@ -816,7 +821,7 @@
 
       <div class="actions">
         <button class="btn primary" id="btnCam" data-i18n="btnCam">摄像头</button>
-        <button class="btn purple" id="btnDisplay" data-i18n="btnDisplay">屏幕录制</button>
+        <button class="btn ghost" id="btnDisplay" data-i18n="btnDisplay">屏幕录制</button>
       </div>
 
       <div class="actions secondary">
